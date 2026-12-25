@@ -15,12 +15,13 @@ A restaurant ordering and management system built with PHP, MySQL and JavaScript
 - Add, edit, publish or hide menu items and deals
 - Dashboard with today's orders, completed sales and popular items
 
-**Automation**
-- Each new order is sent to an [n8n](https://n8n.io) webhook, which can be used for confirmation emails and notifications
+**Automation (n8n)**
+- Automatic order confirmation email to the customer
+- Daily sales report sent by email
 
 ## Tech stack
 
-PHP (PDO) · MySQL / MariaDB · HTML · CSS · JavaScript · n8n
+PHP (PDO) · MySQL / MariaDB · HTML · CSS · JavaScript · n8n · Docker
 
 ## Setup (XAMPP)
 
@@ -35,6 +36,6 @@ PHP (PDO) · MySQL / MariaDB · HTML · CSS · JavaScript · n8n
 
 > **Note:** The script that creates the base tables is not included in this repository yet.
 
-## n8n (optional)
+## n8n (needed for emails)
 
-Orders are posted to `http://localhost:5678/webhook/fastbite-orders`. Create a workflow with that webhook path to handle them. Orders are still saved if n8n is not running. The workflow file is not included in this repository.
+The app posts each new order, including the customer's email, to `http://localhost:5678/webhook/fastbite-orders`. An n8n workflow (run with Docker) handles the confirmation email, and the daily sales report is also automated in n8n. Orders are still saved if n8n is not running. The workflow files are not included in this repository.
